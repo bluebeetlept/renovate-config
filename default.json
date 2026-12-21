@@ -62,6 +62,13 @@
             ]
         },
         {
+            "description": "Symfony components are released together, so they move together",
+            "groupName": "Symfony",
+            "matchPackageNames": [
+                "symfony/{/,}**"
+            ]
+        },
+        {
             "description": "Pest 4 runs on PHPUnit 12",
             "matchPackageNames": [
                 "phpunit/phpunit"
