@@ -1,0 +1,87 @@
+{
+    "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+    "description": "Minor and patch updates arrive on Mondays, grouped by ecosystem. Security fixes and our own packages don't wait.",
+    "timezone": "Europe/Lisbon",
+    "schedule": [
+        "* * * * 1"
+    ],
+    "updateNotScheduled": false,
+    "branchConcurrentLimit": 5,
+    "prHourlyLimit": 0,
+    "osvVulnerabilityAlerts": true,
+    "packageRules": [
+        {
+            "description": "JavaScript packages move together. Biome stays apart: its migrate workflow looks for Biome's own branch",
+            "groupName": "JavaScript packages",
+            "matchManagers": [
+                "npm"
+            ],
+            "matchUpdateTypes": [
+                "minor",
+                "patch",
+                "pin",
+                "digest"
+            ],
+            "matchPackageNames": [
+                "!@biomejs/biome"
+            ]
+        },
+        {
+            "description": "PHP packages move together",
+            "groupName": "PHP packages",
+            "matchManagers": [
+                "composer"
+            ],
+            "matchUpdateTypes": [
+                "minor",
+                "patch",
+                "pin",
+                "digest"
+            ]
+        },
+        {
+            "description": "Rust crates move together",
+            "groupName": "Rust crates",
+            "matchManagers": [
+                "cargo"
+            ],
+            "matchUpdateTypes": [
+                "minor",
+                "patch",
+                "pin",
+                "digest"
+            ]
+        },
+        {
+            "description": "GitHub Actions move together",
+            "groupName": "GitHub Actions",
+            "matchManagers": [
+                "github-actions"
+            ],
+            "matchUpdateTypes": [
+                "minor",
+                "patch",
+                "pin",
+                "digest",
+                "pinDigest"
+            ]
+        },
+        {
+            "description": "Our own packages come on their own, on any day",
+            "groupName": null,
+            "matchPackageNames": [
+                "eufaturo/{/,}**",
+                "@eufaturo/{/,}**",
+                "bluebeetle/{/,}**",
+                "@bluebeetle/{/,}**",
+                "@bluebeetlept/{/,}**",
+                "billing/{/,}**",
+                "alicerce/{/,}**",
+                "alicerce-framework/{/,}**"
+            ],
+            "schedule": [
+                "at any time"
+            ]
+        }
+    ]
+}
