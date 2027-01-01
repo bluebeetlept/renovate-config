@@ -74,6 +74,16 @@
                 "phpunit/phpunit"
             ],
             "allowedVersions": "<13"
+        },
+        {
+            "description": "Tests run on the MySQL major version the servers run. Raise this when the servers move",
+            "matchDatasources": [
+                "docker"
+            ],
+            "matchPackageNames": [
+                "mysql"
+            ],
+            "allowedVersions": "<9"
         }
     ]
 }
