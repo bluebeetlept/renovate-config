@@ -21,6 +21,7 @@ Reference this config in your repository's `renovate.json`:
 
 - `default.json`: the shared settings, used with `local>bluebeetlept/renovate-config`.
 - `php.json`: Renovate updates lock files on the PHP version the docker-dev containers run (8.4), not the newest one `composer.json` allows. Add `local>bluebeetlept/renovate-config:php` to the `extends` of a repository developed in docker-dev, and bump it here by hand when the containers move to a new PHP version.
+- `weekly.json`: minor and patch updates arrive on Mondays, grouped by ecosystem (JavaScript, PHP, Rust, GitHub Actions). Majors stay apart, and security fixes and our own packages arrive on any day. Add `local>bluebeetlept/renovate-config:weekly` to the `extends` of a repository with many updates. A repository's own groups still apply.
 
 ## Shared workflows
 
